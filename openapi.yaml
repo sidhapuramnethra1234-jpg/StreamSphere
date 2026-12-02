@@ -1,0 +1,36 @@
+openapi: 3.0.0
+info:
+  title: StreamSphere Streaming & Analytics API
+  version: 1.0.0
+  description: API specifications for StreamSphere OTT Platform (Assessment 13)
+paths:
+  /api/catalog:
+    get:
+      summary: Get public media catalog
+      responses:
+        '200':
+          description: List of media items
+  /api/admin/media/upload:
+    post:
+      summary: Admin protected media upload (RBAC)
+      responses:
+        '201':
+          description: Media uploaded successfully
+        '403':
+          description: Access Denied
+  /api/playback/authorize:
+    post:
+      summary: Authorize playback & generate signed token
+      responses:
+        '200':
+          description: Signed playback URL returned
+        '403':
+          description: Subscription expired
+        '429':
+          description: Concurrent device limit reached
+  /api/payments/webhook:
+    post:
+      summary: Payment gateway webhook handler
+      responses:
+        '200':
+          description: Subscription activated
